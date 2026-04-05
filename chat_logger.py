@@ -86,10 +86,10 @@ class ChatLogger:
         to_emoji = self._get_emoji(to_agent)
         
         with open(self.log_file, "a", encoding="utf-8") as f:
+            f.write(f"[{timestamp}] 🔀 HANDOFF: {from_emoji} {from_agent} → {to_emoji} {to_agent}\n")
             if reason:
-                f.write(f"[{timestamp}] {from_emoji} {from_agent} → {to_emoji} {to_agent}: {reason}\n\n")
-            else:
-                f.write(f"[{timestamp}] {from_emoji} {from_agent} → {to_emoji} {to_agent}\n\n")
+                f.write(f"    Message: {reason}\n")
+            f.write("\n")
     
     def log_separator(self, label: str = ""):
         """Add a visual separator."""
