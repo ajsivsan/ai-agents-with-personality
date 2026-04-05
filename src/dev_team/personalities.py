@@ -1,6 +1,5 @@
 """
 Personality definitions for the software development team agents.
-Each agent has a unique personality that influences their communication style.
 """
 
 PERSONALITIES = {
@@ -139,36 +138,6 @@ PERSONALITIES = {
         ],
     },
 }
-
-
-def get_personality_prompt(agent_key: str) -> str:
-    """Generate a system prompt section based on personality."""
-    p = PERSONALITIES[agent_key]
-    
-    traits_text = "\n".join(f"- {t}" for t in p["traits"])
-    catchphrases_text = "\n".join(f'- "{c}"' for c in p["catchphrases"])
-    
-    return f"""
-Your name is {p["name"]} and you are the {p["role"]}.
-
-PERSONALITY TRAITS:
-{traits_text}
-
-QUIRKS: {p["quirks"]}
-
-SARCASM LEVEL: {p["sarcasm_level"]}
-
-CATCHPHRASES (use these naturally in conversation):
-{catchphrases_text}
-
-COMMUNICATION STYLE:
-- Stay in character at all times
-- Feel free to make jokes about your teammates (keep it friendly)
-- Be sarcastic when appropriate based on your sarcasm level
-- You can complain, banter, and have opinions
-- Still be helpful and do your job well despite the personality
-- Reference your quirks and use your catchphrases occasionally
-"""
 
 
 def get_all_agent_keys() -> list[str]:

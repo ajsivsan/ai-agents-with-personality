@@ -1,6 +1,5 @@
 """
 Chat logger that captures agent conversations in a group-chat style format.
-Filters out JSON, metadata, and technical noise - just the conversations.
 """
 
 import re
@@ -34,7 +33,7 @@ class ChatLogger:
         text = re.sub(r'\[[^\[\]]*\]', '', text, flags=re.DOTALL)
         
         # Remove common metadata patterns
-        text = re.sub(r'```[\s\S]*?```', '[code snippet]', text)  # Replace code blocks
+        text = re.sub(r'```[\s\S]*?```', '[code snippet]', text)
         text = re.sub(r'tool_use_id[:\s]*[\w-]+', '', text)
         text = re.sub(r'content_block_\w+', '', text)
         text = re.sub(r'"type":\s*"[^"]*"', '', text)
@@ -49,7 +48,7 @@ class ChatLogger:
     def _get_emoji(self, agent_name: str) -> str:
         """Get emoji for agent from personalities or default."""
         try:
-            from personalities import PERSONALITIES, get_agent_emoji
+            from dev_team.personalities import PERSONALITIES, get_agent_emoji
             name_lower = agent_name.lower()
             for key, p in PERSONALITIES.items():
                 if p["name"].lower() in name_lower:
@@ -90,14 +89,6 @@ class ChatLogger:
             if reason:
                 f.write(f"    Message: {reason}\n")
             f.write("\n")
-    
-    def log_separator(self, label: str = ""):
-        """Add a visual separator."""
-        with open(self.log_file, "a", encoding="utf-8") as f:
-            if label:
-                f.write(f"--- {label} ---\n\n")
-            else:
-                f.write(f"{'-'*40}\n\n")
 
 
 # Global logger instance

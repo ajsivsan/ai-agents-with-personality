@@ -1,4 +1,4 @@
-# Software Development Team - Multi-Agent System
+# Dev Team - Multi-Agent System
 
 A fun multi-agent swarm built with [Strands Agents SDK](https://strandsagents.com/) featuring a quirky software development team with distinct personalities. Agents collaborate freely and hand off to each other dynamically.
 
@@ -17,7 +17,7 @@ A fun multi-agent swarm built with [Strands Agents SDK](https://strandsagents.co
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 ```
 
 Configure your LLM provider (e.g., AWS Bedrock, OpenAI) as per Strands Agents documentation.
@@ -25,7 +25,11 @@ Configure your LLM provider (e.g., AWS Bedrock, OpenAI) as per Strands Agents do
 ## Usage
 
 ```bash
-python main.py
+# Using the CLI command
+dev-team
+
+# Or as a module
+python -m dev_team
 ```
 
 Conversations are logged to `team_chat.log` in a clean group-chat format.
@@ -33,13 +37,18 @@ Conversations are logged to `team_chat.log` in a clean group-chat format.
 ## Project Structure
 
 ```
-├── main.py            # Swarm team entry point
-├── personalities.py   # Agent personality definitions
-├── chat_logger.py     # Group-chat style logging
-├── tools.py           # File tools for agents
-└── requirements.txt   # Dependencies
+├── src/
+│   └── dev_team/
+│       ├── __init__.py
+│       ├── __main__.py      # Module entry point
+│       ├── swarm.py         # Swarm team creation
+│       ├── personalities.py # Agent personality definitions
+│       ├── tools.py         # File tools for agents
+│       └── logger.py        # Chat logging
+├── pyproject.toml           # Project config & dependencies
+└── README.md
 ```
 
 ## Customization
 
-Edit `personalities.py` to add new agents or adjust names, traits, sarcasm levels, and catchphrases. New personalities are automatically picked up on next run.
+Edit `src/dev_team/personalities.py` to add new agents or adjust names, traits, sarcasm levels, and catchphrases. New personalities are automatically picked up on next run.

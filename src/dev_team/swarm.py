@@ -1,11 +1,11 @@
 """
-Software Development Team - Multi-Agent Swarm
-Agents are dynamically created from personalities.py
+Swarm team creation and management.
 """
 
 from strands import Agent
 from strands.multiagent import Swarm
-from personalities import (
+
+from dev_team.personalities import (
     PERSONALITIES,
     get_personality_prompt,
     get_all_agent_keys,
@@ -13,8 +13,8 @@ from personalities import (
     get_agent_name,
     get_agent_emoji,
 )
-from chat_logger import get_logger
-from tools import write_file, read_file, list_files
+from dev_team.logger import get_logger
+from dev_team.tools import write_file, read_file, list_files
 
 
 FILE_TOOLS = [write_file, read_file, list_files]
@@ -30,14 +30,12 @@ class SwarmChatHandler:
         self._logged = False
     
     def __call__(self, **kwargs):
-        # Handle text streaming
         if "data" in kwargs:
             text = kwargs["data"]
             self.current_response += text
             self._logged = False
             print(text, end="", flush=True)
         
-        # Handle reasoning text
         if "reasoningText" in kwargs and kwargs["reasoningText"]:
             text = kwargs["reasoningText"]
             self.current_response += text
@@ -57,7 +55,7 @@ class SwarmChatHandler:
         self._logged = False
 
 
-# Track handlers globally so we can flush them
+# Track handlers globally
 _active_handlers: dict[str, SwarmChatHandler] = {}
 
 
@@ -149,7 +147,8 @@ def print_team_intro():
     print("-" * 60)
 
 
-def main():
+def run_team():
+    """Run the interactive team session."""
     print_team_intro()
     
     logger = get_logger()
@@ -173,21 +172,19 @@ def main():
             
             result = swarm(user_input)
             
-            # Flush all handlers to ensure messages are logged
+            # Flush all handlers
             for handler in _active_handlers.values():
                 handler.flush()
             
-            # Log handoffs with context from node history
+            # Log handoffs
             if result.node_history and len(result.node_history) > 1:
                 for i in range(len(result.node_history) - 1):
                     from_node = result.node_history[i]
                     to_node = result.node_history[i + 1]
-                    handoff_msg = None
-                    if hasattr(from_node, 'handoff_message'):
-                        handoff_msg = from_node.handoff_message
+                    handoff_msg = getattr(from_node, 'handoff_message', None)
                     logger.log_handoff(from_node.node_id, to_node.node_id, handoff_msg)
             
-            # Reset handlers for next request
+            # Reset handlers
             for handler in _active_handlers.values():
                 handler.reset()
             
@@ -200,7 +197,3 @@ def main():
             break
         except Exception as e:
             print(f"\n❌ Error: {e}")
-
-
-if __name__ == "__main__":
-    main()
